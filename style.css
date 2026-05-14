@@ -33,14 +33,22 @@ canvas{
   z-index:-1;
   pointer-events:none;
 }
+#ui-container{
 
+  opacity:0;
+
+  pointer-events:none;
+
+  transition:0.5s;
+
+}
 /* INTRO */
 #intro{
   position:fixed;
   width:100%;
   height:100vh;
 
-  background-image: url("assets/robin-starfire\ 66.gif");
+  background-image: url("assets/robin-starfire 66.gif");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -51,50 +59,32 @@ canvas{
   flex-direction:column;
 
   z-index:999;
-  .enter-btn{
-
-  position:relative;
-  z-index:2;
-
-  padding:12px 24px;
-
-  background:#b300ff;
-  border:none;
-
-  color:white;
-
-  cursor:pointer;
-
-  margin-top:20px;
-
-  border-radius:8px;
-
-  font-size:16px;
-
-  transition:0.3s;
 }
-
 .enter-btn{
 
   position:relative;
+
   z-index:2;
 
-  padding:14px 34px;
+  padding:16px 38px;
 
-  border-radius:18px;
+  border-radius:22px;
 
-  border:1px solid rgba(255,255,255,0.15);
+  border:
+    1px solid rgba(255,255,255,0.12);
 
-  background:rgba(179,0,255,0.15);
+  background:
+    rgba(179,0,255,0.14);
 
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
 
   color:white;
 
-  font-size:16px;
+  font-size:17px;
+
   font-weight:600;
 
-  letter-spacing:1px;
+  letter-spacing:2px;
 
   cursor:pointer;
 
@@ -102,9 +92,10 @@ canvas{
 
   box-shadow:
     0 0 20px rgba(179,0,255,0.25),
-    inset 0 0 10px rgba(255,255,255,0.05);
-
+    inset 0 0 10px rgba(255,255,255,0.04);
+margin-top:40px;
 }
+
 .enter-btn:hover{
 
   transform:scale(1.06);
@@ -116,7 +107,7 @@ canvas{
     0 0 60px rgba(179,0,255,0.2);
 
 }
-}
+
 #intro::before{
   content:'';
   position:absolute;
@@ -213,6 +204,14 @@ nav button:hover{
     0 0 25px rgba(179,0,255,0.4);
 
 }
+nav{
+
+  opacity:0;
+
+  pointer-events:none;
+
+  transition:0.5s;
+}
 
 /* SEÇÕES */
 section{
@@ -224,6 +223,8 @@ section{
 section.active{
 
   display:flex;
+
+  flex-direction:column;
 
   justify-content:center;
 
@@ -339,7 +340,7 @@ section.active{
 }
 
 /* CONQUISTAS */
-.achievement{
+.achievements{
 
   position:fixed;
 
@@ -587,7 +588,7 @@ section.active{
   transition:0.4s ease;
 
 }
-.photo-show img:hover{
+.photo-show img:hover:not(.clicked){
 
   transform:
     scale(1.05);
@@ -790,10 +791,110 @@ section.active{
   }
 
 }
-  to{
+  
 
-    fill:
-      rgba(179,0,255,0.22);
+.foto{
+
+  cursor:pointer;
+
+}
+.foto.clicked{
+
+  opacity:0;
+
+  transform:
+    scale(0.4)
+    rotate(8deg);
+
+  filter:
+    blur(20px);
+
+}
+
+.surpresa{
+
+  position:absolute;
+
+  top:50%;
+  left:50%;
+
+  transform:
+    translate(-50%,-50%)
+    scale(0.5);
+
+  opacity:0;
+
+  pointer-events:none;
+
+  transition:
+    1.4s cubic-bezier(.22,1,.36,1);
+
+  z-index:20;
+
+}
+
+.surpresa.show{
+
+  opacity:1;
+
+  transform:
+    translate(-50%,-50%)
+    scale(1);
+
+}
+.hidden-ui{
+
+  opacity:0;
+
+  pointer-events:none;
+
+  transition:0.5s;
+
+}
+
+/*foto secreta hehe*/
+
+#secretPhoto{
+
+  width:320px;
+
+  border-radius:28px;
+
+  box-shadow:
+    0 0 70px rgba(179,0,255,0.35);
+
+  border:
+    1px solid rgba(255,255,255,0.08);
+
+  filter:
+    blur(18px);
+
+  animation:
+    revealPhoto 1.6s ease forwards;
+
+}
+@keyframes revealPhoto{
+
+  0%{
+
+    opacity:0;
+
+    filter:blur(20px);
+
+    transform:
+      scale(0.7);
 
   }
 
+  100%{
+
+    opacity:1;
+
+    filter:blur(0px);
+
+    transform:
+      scale(1);
+
+  }
+
+}

@@ -4,152 +4,119 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Purple Memory System</title>
+
   <link rel="stylesheet" href="style.css" />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
 </head>
-<div id="pixel-burst"></div>
-<audio id="bgMusic" loop>
 
-  <source
-    src="assets/Aka Rasta - REGGAE FT Sabrina Lopes.mp3"
-    type="audio/mpeg">
-
-</audio>
 <body>
 
+<!-- BACKGROUND / EFFECTS -->
+<div id="pixel-burst"></div>
 <div class="scanlines"></div>
 <canvas id="bg"></canvas>
-<div class="music-ui">
 
-  ♫ now playing
+<!-- AUDIO -->
+<audio id="bgMusic" loop>
+  <source src="assets/Aka Rasta - REGGAE FT Sabrina Lopes.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-ui">♫ Our Music 💜</div>
+
+<!-- SURPRESA -->
+<div id="surpresa" class="surpresa">
+
+  <img
+    src="assets/WhatsApp Image 2026-05-14 at 16.21.26.jpeg"
+    id="secretPhoto">
 
 </div>
+
 <!-- INTRO -->
 <div id="intro">
-
-  <div class="glitch">
-    To My Cutie Gang 💜
-  </div>
+  <div class="glitch">To My Cutie Gang 💜</div>
 
   <button class="enter-btn" onclick="enterSite()">
     ACCESS
   </button>
-
 </div>
+
 <!-- NAV -->
 <nav>
-  <button onclick="tab('home')">Home</button>
+  <button onclick="resetSite(); tab('home')">
+  Home
+</button>
   <button onclick="unlock('photos'); tab('photos')">Fotos</button>
   <button onclick="unlock('letter'); tab('letter')">Carta</button>
   <button onclick="unlock('memories'); tab('memories')">Memórias</button>
 </nav>
 
 <!-- CONQUISTAS -->
-<div class="achievement">
-  Conquistas:
-  <div id="achList">Nada ainda :c</div>
+<div id="ui-container">
+
+  <div class="achievements">
+    Conquistas:
+    <div id="achList">Nada ainda :c</div>
+  </div>
+
 </div>
 
-<!-- SEÇÕES -->
+<!-- HOME -->
 <section id="home" class="active">
   <h1 id="type"></h1>
 </section>
 
+<!-- PHOTOS -->
 <section id="photos">
 
   <div class="heart-wrap">
-
-    <svg class="heart-line"
-      viewBox="0 0 200 200">
-
-      <path
-        d="
-        M100 170
-        L30 100
-        A40 40 0 1 1 100 60
-        A40 40 0 1 1 170 100
-        Z
-        "/>
-
+    <svg class="heart-svg" viewBox="0 0 500 500">
+      <path class="heart-path"
+        d="M250 430 C100 320 40 220 90 140 C140 60 230 90 250 150 C270 90 360 60 410 140 C460 220 400 320 250 430"/>
     </svg>
-
   </div>
 
-  <div class="photo-show">
+ <div class="photo-show">
 
-    <img src="assets/bmml1.jpeg">
+ <img src="assets/bmml1.jpeg"
+class="foto"
+onclick="clicou(this)">
 
-    <img src="assets/bmll2.jpeg">
+<img src="assets/bmll2.jpeg"
+class="foto"
+onclick="clicou(this)">
 
-    <img src="assets/bmml3.jpeg">
+<img src="assets/bmml3.jpeg"
+class="foto"
+onclick="clicou(this)">
 
-  </div>
+</div>
 
 </section>
 
+<!-- LETTER -->
 <section id="letter">
-
   <div class="letter">
-
     <h2>pra minha gangsta fofinha 💜</h2>
-
     <p id="letterText"></p>
-
   </div>
-
 </section>
 
+<!-- MEMORIES -->
 <section id="memories">
   <h2>Memórias</h2>
 </section>
 
+<!-- SECRET -->
 <section id="secret">
   <h1>🔓 SISTEMA SECRETO DESBLOQUEADO</h1>
 </section>
 
 <button id="secretBtn" onclick="tab('secret')">Acesso Especial</button>
 
-<!-- UI FIXA -->
-<div class="music">🎵</div>
-<div id="intro"></div>
+<!-- SCRIPT (APENAS UMA VEZ!) -->
 <script src="script.js"></script>
+
 </body>
-<section id="photos">
-
-<div class="heart-wrap">
-
-  <svg
-    class="heart-svg"
-    viewBox="0 0 500 500">
-
-    <path
-      class="heart-path"
-
-      d="
-      M250 430
-      C100 320 40 220 90 140
-      C140 60 230 90 250 150
-      C270 90 360 60 410 140
-      C460 220 400 320 250 430
-      "
-    />
-
-  </svg>
-
-</div>
-
-  </div>
-
-  <div class="photo-show">
-
-    <img src="assets/bmml1.jpeg">
-
-    <img src="assets/bmml2.jpeg">
-
-    <img src="assets/bmml3.jpeg">
-
-  </div>
-
-</section>
 </html>
