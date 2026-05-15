@@ -27,6 +27,8 @@
 <!-- SURPRESA -->
 <div id="surpresa" class="surpresa">
 
+  <p class="surpresa-frase">toda vez que eu olho nos teus olhos, eu vejo essa Deise</p>
+
   <img
     src="assets/WhatsApp Image 2026-05-14 at 16.21.26.jpeg"
     id="secretPhoto">
@@ -40,6 +42,16 @@
   <button class="enter-btn" onclick="enterSite()">
     ACCESS
   </button>
+
+  <div class="mode-picker" aria-label="Escolha o modo do site">
+    <button class="mode-btn active" type="button" onclick="setExperienceMode('pc')">PC</button>
+    <button class="mode-btn" type="button" onclick="setExperienceMode('mobile')">Mobile</button>
+  </div>
+</div>
+
+<div id="entryPortal" class="entry-portal" aria-hidden="true">
+  <div class="entry-portal-ring"></div>
+  <div class="entry-portal-core"></div>
 </div>
 
 <!-- NAV -->
@@ -49,7 +61,7 @@
 </button>
   <button onclick="unlock('photos'); tab('photos')">Fotos</button>
   <button onclick="unlock('letter'); tab('letter')">Carta</button>
-  <button onclick="unlock('memories'); tab('memories')">Memórias</button>
+  <button onclick="unlock('memories'); tab('memories')">Mini Game</button>
 </nav>
 
 <!-- CONQUISTAS -->
@@ -79,38 +91,90 @@
 
  <div class="photo-show">
 
- <img src="assets/bmml1.jpeg"
-class="foto"
-onclick="clicou(this)">
+  <button class="foto-card" onclick="clicou(this)" type="button">
+    <span class="foto-inner">
+      <img src="assets/bmml1.jpeg" class="foto" alt="Nosso momento especial 1">
+      <span class="foto-frase">toda vez que eu olho nos teus olhos,</span>
+    </span>
+  </button>
 
-<img src="assets/bmll2.jpeg"
-class="foto"
-onclick="clicou(this)">
+  <button class="foto-card" onclick="clicou(this)" type="button">
+    <span class="foto-inner">
+      <img src="assets/bmll2.jpeg" class="foto" alt="Nosso momento especial 2">
+      <span class="foto-frase">eu encontro esse brilho puro que nunca se perdeu,</span>
+    </span>
+  </button>
 
-<img src="assets/bmml3.jpeg"
-class="foto"
-onclick="clicou(this)">
+  <button class="foto-card" onclick="clicou(this)" type="button">
+    <span class="foto-inner">
+      <img src="assets/bmml3.jpeg" class="foto" alt="Nosso momento especial 3">
+      <span class="foto-frase">e entendo que a Deise de hoje ainda guarda essa menina linda.</span>
+    </span>
+  </button>
 
 </div>
+
+<div id="photoMessage" class="photo-message"></div>
 
 </section>
 
 <!-- LETTER -->
 <section id="letter">
-  <div class="letter">
-    <h2>pra minha gangsta fofinha 💜</h2>
-    <p id="letterText"></p>
+  <div class="letter-scene">
+    <div class="letter">
+      <h2>pra minha gangsta fofinha 💜</h2>
+      <p id="letterText"></p>
+    </div>
+
+    <img class="letter-gif" src="assets/sky-children.gif" alt="Sky children">
   </div>
 </section>
 
 <!-- MEMORIES -->
 <section id="memories">
-  <h2>Memórias</h2>
+  <div class="pong-game">
+    <div class="pong-header">
+      <span id="pongScore">0 / 5</span>
+      <button type="button" onclick="startPong()">Jogar</button>
+    </div>
+
+    <canvas id="pongCanvas" width="520" height="320"></canvas>
+
+    <div id="memoryReward" class="memory-reward">
+      <div class="memory-heart" aria-hidden="true">
+        <svg viewBox="0 0 500 500">
+          <defs>
+            <clipPath id="memoryHeartClip">
+              <path
+                d="M250 430 C100 320 40 220 90 140 C140 60 230 90 250 150 C270 90 360 60 410 140 C460 220 400 320 250 430" />
+            </clipPath>
+          </defs>
+          <rect class="memory-heart-fill" x="0" y="500" width="500" height="500" clip-path="url(#memoryHeartClip)" />
+          <path class="memory-heart-path"
+            d="M250 430 C100 320 40 220 90 140 C140 60 230 90 250 150 C270 90 360 60 410 140 C460 220 400 320 250 430" />
+          <text class="heart-led-d" x="250" y="278">D</text>
+        </svg>
+      </div>
+      <p>você é a melhor em tudo mesmo hein mo</p>
+    </div>
+  </div>
 </section>
 
 <!-- SECRET -->
 <section id="secret">
-  <h1>🔓 SISTEMA SECRETO DESBLOQUEADO</h1>
+  <div class="secret-scene">
+    <div id="secretLetters" class="secret-letters" aria-label="sistema secreto desbloqueado"></div>
+
+    <div class="portal-photo">
+      <div class="portal-ring"></div>
+      <img id="portalImage" src="assets/ChildMarvin.jpeg" alt="Marcos criança revivido" onclick="spinPortalPhoto()">
+
+      <p class="portal-caption caption-a">obrigado, por todos os dias</p>
+      <p class="portal-caption caption-b">você reviver esse garoto,</p>
+      <p class="portal-caption caption-c">que há muito tempo</p>
+      <p class="portal-caption caption-d">tinha sido dado como morto.</p>
+    </div>
+  </div>
 </section>
 
 <button id="secretBtn" onclick="tab('secret')">Acesso Especial</button>
